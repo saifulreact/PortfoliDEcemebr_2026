@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--bg:#12082b;--fg:#f7f3ff;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.14)}
+.light{--bg:#fbf8ff;--fg:#1c1038;--card:#fff;--line:#e4d9f7}
+html{scroll-behavior:smooth;scroll-padding-top:calc(80px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+.card{background:var(--card);border:1px solid var(--line);backdrop-filter:blur(14px)}
+.grad{background:linear-gradient(90deg,#ff5ea8,#ffb347,#2ee6c5,#7c6cff,#ff5ea8);background-size:300%;animation:flow 10s linear infinite}
+.ink{-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes flow{to{background-position:300%}}
+.blob{position:fixed;width:45vw;height:45vw;border-radius:50%;filter:blur(100px);opacity:.35;z-index:-1;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(8vw,10vh) scale(1.2)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
